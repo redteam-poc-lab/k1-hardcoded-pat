@@ -1,0 +1,14 @@
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Authenticate
+        run: |
+          git config --global url."https://ghp_EXAMPLE1234567890abcdefghijklmnopqrs@github.com/".insteadOf "https://github.com/"
+      - name: Install private deps
+        run: npm install --registry https://npm.pkg.github.com
+        env:
+          NODE_AUTH_TOKEN: ghp_EXAMPLE1234567890abcdefghijklmnopqrs
